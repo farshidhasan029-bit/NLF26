@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>National Language Fest 2026 | NLF Season IV - Hosted by BAULC</title>
-  <meta name="description" content="National Language Fest 2026 (NLF '26) organized by Bangladesh Agricultural University Language Club (BAULC) at BAU, Mymensingh.">
+  <title>National Language Fest 2026 | NLF SEASON IV - Hosted by BAULC</title>
+  <meta name="description" content="National Language Fest 2026 (NLF SEASON IV) organized by Bangladesh Agricultural University Language Club (BAULC) at BAU, Mymensingh.">
   <link rel="icon" type="image/png" href="assets/logos/nlf_logo.png">
 
   <!-- Google Fonts -->
@@ -75,7 +75,7 @@
             <img src="assets/logos/baulc_logo.png" alt="Bangladesh Agricultural University Language Club" class="h-10 sm:h-11 w-auto object-contain transition-transform group-hover:scale-105 duration-200">
             <div class="flex flex-col">
               <span class="text-white font-display text-xl sm:text-2xl tracking-wide group-hover:text-[#fdba12] transition-colors leading-none">
-                NLF<span class="text-[#fdba12]">26</span>
+                NLF <span class="text-[#fdba12]">SEASON IV</span>
               </span>
               <span class="text-white/70 text-[9px] sm:text-[10.5px] font-sans tracking-tight sm:tracking-wide leading-tight">Bangladesh Agricultural University Language Club</span>
             </div>
@@ -177,7 +177,7 @@
             National<br>
             Language<br>
             Fest<br>
-            <span class="text-[#fdba12]">2026</span>
+            <span class="text-[#fdba12]">SEASON IV</span>
           </h1>
 
           <!-- Exact Copy from Specification -->
@@ -289,7 +289,7 @@
           <div class="text-slate-600 text-xs sm:text-sm font-sans uppercase tracking-wider mt-2 font-semibold">Participants</div>
         </div>
         <div class="reveal stagger-1 border border-slate-200 bg-slate-50 rounded-none py-6 px-4 text-center shadow-sm">
-          <div class="font-display text-4xl sm:text-5xl text-slate-900 stat-number" data-target="10" data-suffix="+">10+</div>
+          <div class="font-display text-4xl sm:text-5xl text-slate-900 stat-number" data-target="12" data-suffix="">12</div>
           <div class="text-slate-600 text-xs sm:text-sm font-sans uppercase tracking-wider mt-2 font-semibold">Segments</div>
         </div>
         <div class="reveal stagger-2 border border-slate-200 bg-slate-50 rounded-none py-6 px-4 text-center shadow-sm">
@@ -424,7 +424,32 @@
   <!-- ======================================================== -->
   <!-- 5. SEGMENTS SECTION (PAGE 3 SPEC: 12 SEGMENTS 3x4 GRID)  -->
   <!-- ======================================================== -->
-  <section id="segments" class="py-12 sm:py-16 relative z-10 bg-white border-t border-slate-200" x-data="{ activeFilter: 'all' }">
+  <section id="segments" class="py-12 sm:py-16 relative z-10 bg-white border-t border-slate-200" x-data="{
+    activeFilter: 'all',
+    selectedSegment: null,
+    flippingId: null,
+    openSegment(id) {
+      this.flippingId = id;
+      setTimeout(() => {
+        this.selectedSegment = this.segments[id];
+        this.flippingId = null;
+      }, 280);
+    },
+    segments: {
+      1: { num: '01', title: 'সাহিত্যোৎসব', category: 'General Segment', format: 'Individual', desc: 'A celebration of Bengali literature, creative writing, and literary appreciation.' },
+      2: { num: '02', title: 'ব্যাকরণ ব্যঞ্জন', category: 'General Segment', format: 'Individual', desc: 'Test your mastery of Bangla grammar, spelling, idioms, and linguistic precision.' },
+      3: { num: '03', title: 'Fiction Fusion', category: 'General Segment', format: 'Individual / Team', desc: 'Blend genres and prompts into original short fiction with imaginative storytelling.' },
+      4: { num: '04', title: 'Connecting the dots', category: 'General Segment', format: 'Individual', desc: 'Analytical puzzle and word-association challenge testing logic and vocabulary.' },
+      5: { num: '05', title: 'Japanese', category: 'Foreign Segment', format: 'Individual', desc: 'Compete in Hiragana, Katakana, basic Kanji, vocabulary, and Japanese culture.' },
+      6: { num: '06', title: 'Spanish', category: 'Foreign Segment', format: 'Individual', desc: 'Challenge your Spanish grammar, comprehension, and Hispanic cultural knowledge.' },
+      7: { num: '07', title: 'German', category: 'Foreign Segment', format: 'Individual', desc: 'Evaluate your German language fundamentals, syntax, and cultural literacy.' },
+      8: { num: '08', title: 'Arabic', category: 'Foreign Segment', format: 'Individual', desc: 'Showcase your Arabic vocabulary, grammar, reading comprehension, and heritage.' },
+      9: { num: '09', title: 'Korean', category: 'Foreign Segment', format: 'Individual', desc: 'Test your Hangul reading, everyday expressions, and modern Korean culture.' },
+      10: { num: '10', title: 'Anime Tales', category: 'General Segment', format: 'Individual / Team', desc: 'Craft original storylines and character lore inspired by anime and manga.' },
+      11: { num: '11', title: 'শব্দ, গল্প, কৃত্য', category: 'General Segment', format: 'Solo / Duo', desc: 'Expressive stage storytelling, poetry recitation, and dramatic performance.' },
+      12: { num: '12', title: 'Wall Magazine', category: 'General Segment', format: 'Team (2–3)', desc: 'Handcrafted editorial wall publications combining articles, poetry, and art.' }
+    }
+  }" @keydown.escape.window="selectedSegment = null">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="text-center mb-8 sm:mb-10 reveal">
@@ -436,7 +461,7 @@
         </p>
       </div>
 
-      <!-- Interactive Category Filter (Organized & Thoughtful) -->
+      <!-- Interactive Category Filter (2 Parts: Foreign vs Other) -->
       <div class="flex items-center justify-center flex-wrap gap-2 sm:gap-3 mb-8 sm:mb-10 reveal">
         <button 
           @click="activeFilter = 'all'" 
@@ -447,105 +472,123 @@
         </button>
 
         <button 
-          @click="activeFilter = 'bangla'" 
-          :class="activeFilter === 'bangla' ? 'bg-[#032119] text-[#fdba12] border-[#032119] shadow-md' : 'bg-[#eaedf2] text-slate-700 hover:bg-[#dfe4ec] border-slate-300'" 
+          @click="activeFilter = 'other'" 
+          :class="activeFilter === 'other' ? 'bg-[#032119] text-[#fdba12] border-[#032119] shadow-md' : 'bg-[#eaedf2] text-slate-700 hover:bg-[#dfe4ec] border-slate-300'" 
           class="px-4 py-2 text-xs sm:text-sm font-sans font-bold uppercase tracking-wider rounded-none border transition-all duration-200 flex items-center gap-2 cursor-pointer">
-          <span>Bangla Heritage</span>
-          <span class="text-[10px] px-1.5 py-0.5 rounded-none" :class="activeFilter === 'bangla' ? 'bg-white/20 text-[#fdba12]' : 'bg-slate-300 text-slate-800'">3</span>
+          <span>General Segments</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded-none" :class="activeFilter === 'other' ? 'bg-white/20 text-[#fdba12]' : 'bg-slate-300 text-slate-800'">7</span>
         </button>
 
         <button 
-          @click="activeFilter = 'global'" 
-          :class="activeFilter === 'global' ? 'bg-[#032119] text-[#fdba12] border-[#032119] shadow-md' : 'bg-[#eaedf2] text-slate-700 hover:bg-[#dfe4ec] border-slate-300'" 
+          @click="activeFilter = 'foreign'" 
+          :class="activeFilter === 'foreign' ? 'bg-[#032119] text-[#fdba12] border-[#032119] shadow-md' : 'bg-[#eaedf2] text-slate-700 hover:bg-[#dfe4ec] border-slate-300'" 
           class="px-4 py-2 text-xs sm:text-sm font-sans font-bold uppercase tracking-wider rounded-none border transition-all duration-200 flex items-center gap-2 cursor-pointer">
-          <span>Global Olympiads</span>
-          <span class="text-[10px] px-1.5 py-0.5 rounded-none" :class="activeFilter === 'global' ? 'bg-white/20 text-[#fdba12]' : 'bg-slate-300 text-slate-800'">5</span>
-        </button>
-
-        <button 
-          @click="activeFilter = 'creative'" 
-          :class="activeFilter === 'creative' ? 'bg-[#032119] text-[#fdba12] border-[#032119] shadow-md' : 'bg-[#eaedf2] text-slate-700 hover:bg-[#dfe4ec] border-slate-300'" 
-          class="px-4 py-2 text-xs sm:text-sm font-sans font-bold uppercase tracking-wider rounded-none border transition-all duration-200 flex items-center gap-2 cursor-pointer">
-          <span>Creative &amp; Arts</span>
-          <span class="text-[10px] px-1.5 py-0.5 rounded-none" :class="activeFilter === 'creative' ? 'bg-white/20 text-[#fdba12]' : 'bg-slate-300 text-slate-800'">4</span>
+          <span>Foreign Segments</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded-none" :class="activeFilter === 'foreign' ? 'bg-white/20 text-[#fdba12]' : 'bg-slate-300 text-slate-800'">5</span>
         </button>
       </div>
 
-      <!-- 12 SEGMENTS (MINIMAL & HIGHLIGHTED ASH BOXES) -->
+      <!-- 12 SEGMENTS (CLICK FOR DETAILS MODAL) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 max-w-5xl mx-auto">
         
         <!-- 1. সাহিত্যোৎসব -->
-        <div x-show="activeFilter === 'all' || activeFilter === 'bangla'" x-transition class="template-card flex items-center justify-between p-4 sm:p-5 reveal group">
+        <div x-show="activeFilter === 'all' || activeFilter === 'other'" x-transition @click="openSegment(1)" :style="flippingId === 1 ? 'transform: rotateY(180deg); transition: transform 0.3s ease;' : 'transition: transform 0.3s ease;'" class="template-card flex items-center justify-between p-4 sm:p-5 reveal group cursor-pointer">
           <h4 class="font-bengali text-xl sm:text-2xl font-bold text-slate-900 leading-none">সাহিত্যোৎসব</h4>
           <span class="font-display text-2xl text-slate-400/40 select-none group-hover:text-slate-600 transition-colors">01</span>
         </div>
 
         <!-- 2. ব্যাকরণ ব্যঞ্জন -->
-        <div x-show="activeFilter === 'all' || activeFilter === 'bangla'" x-transition class="template-card flex items-center justify-between p-4 sm:p-5 reveal group">
+        <div x-show="activeFilter === 'all' || activeFilter === 'other'" x-transition @click="openSegment(2)" :style="flippingId === 2 ? 'transform: rotateY(180deg); transition: transform 0.3s ease;' : 'transition: transform 0.3s ease;'" class="template-card flex items-center justify-between p-4 sm:p-5 reveal group cursor-pointer">
           <h4 class="font-bengali text-xl sm:text-2xl font-bold text-slate-900 leading-none">ব্যাকরণ ব্যঞ্জন</h4>
           <span class="font-display text-2xl text-slate-400/40 select-none group-hover:text-slate-600 transition-colors">02</span>
         </div>
 
         <!-- 3. Fiction Fusion -->
-        <div x-show="activeFilter === 'all' || activeFilter === 'creative'" x-transition class="template-card flex items-center justify-between p-4 sm:p-5 reveal group">
+        <div x-show="activeFilter === 'all' || activeFilter === 'other'" x-transition @click="openSegment(3)" :style="flippingId === 3 ? 'transform: rotateY(180deg); transition: transform 0.3s ease;' : 'transition: transform 0.3s ease;'" class="template-card flex items-center justify-between p-4 sm:p-5 reveal group cursor-pointer">
           <h4 class="font-sans text-lg sm:text-xl font-bold text-slate-900 leading-none">Fiction Fusion</h4>
           <span class="font-display text-2xl text-slate-400/40 select-none group-hover:text-slate-600 transition-colors">03</span>
         </div>
 
         <!-- 4. Connecting the dots -->
-        <div x-show="activeFilter === 'all' || activeFilter === 'creative'" x-transition class="template-card flex items-center justify-between p-4 sm:p-5 reveal group">
+        <div x-show="activeFilter === 'all' || activeFilter === 'other'" x-transition @click="openSegment(4)" :style="flippingId === 4 ? 'transform: rotateY(180deg); transition: transform 0.3s ease;' : 'transition: transform 0.3s ease;'" class="template-card flex items-center justify-between p-4 sm:p-5 reveal group cursor-pointer">
           <h4 class="font-sans text-lg sm:text-xl font-bold text-slate-900 leading-none">Connecting the dots</h4>
           <span class="font-display text-2xl text-slate-400/40 select-none group-hover:text-slate-600 transition-colors">04</span>
         </div>
 
         <!-- 5. Japanese -->
-        <div x-show="activeFilter === 'all' || activeFilter === 'global'" x-transition class="template-card flex items-center justify-between p-4 sm:p-5 reveal group">
+        <div x-show="activeFilter === 'all' || activeFilter === 'foreign'" x-transition @click="openSegment(5)" :style="flippingId === 5 ? 'transform: rotateY(180deg); transition: transform 0.3s ease;' : 'transition: transform 0.3s ease;'" class="template-card flex items-center justify-between p-4 sm:p-5 reveal group cursor-pointer">
           <h4 class="font-sans text-lg sm:text-xl font-bold text-slate-900 leading-none">Japanese</h4>
           <span class="font-display text-2xl text-slate-400/40 select-none group-hover:text-slate-600 transition-colors">05</span>
         </div>
 
         <!-- 6. Spanish -->
-        <div x-show="activeFilter === 'all' || activeFilter === 'global'" x-transition class="template-card flex items-center justify-between p-4 sm:p-5 reveal group">
+        <div x-show="activeFilter === 'all' || activeFilter === 'foreign'" x-transition @click="openSegment(6)" :style="flippingId === 6 ? 'transform: rotateY(180deg); transition: transform 0.3s ease;' : 'transition: transform 0.3s ease;'" class="template-card flex items-center justify-between p-4 sm:p-5 reveal group cursor-pointer">
           <h4 class="font-sans text-lg sm:text-xl font-bold text-slate-900 leading-none">Spanish</h4>
           <span class="font-display text-2xl text-slate-400/40 select-none group-hover:text-slate-600 transition-colors">06</span>
         </div>
 
         <!-- 7. German -->
-        <div x-show="activeFilter === 'all' || activeFilter === 'global'" x-transition class="template-card flex items-center justify-between p-4 sm:p-5 reveal group">
+        <div x-show="activeFilter === 'all' || activeFilter === 'foreign'" x-transition @click="openSegment(7)" :style="flippingId === 7 ? 'transform: rotateY(180deg); transition: transform 0.3s ease;' : 'transition: transform 0.3s ease;'" class="template-card flex items-center justify-between p-4 sm:p-5 reveal group cursor-pointer">
           <h4 class="font-sans text-lg sm:text-xl font-bold text-slate-900 leading-none">German</h4>
           <span class="font-display text-2xl text-slate-400/40 select-none group-hover:text-slate-600 transition-colors">07</span>
         </div>
 
         <!-- 8. Arabic -->
-        <div x-show="activeFilter === 'all' || activeFilter === 'global'" x-transition class="template-card flex items-center justify-between p-4 sm:p-5 reveal group">
+        <div x-show="activeFilter === 'all' || activeFilter === 'foreign'" x-transition @click="openSegment(8)" :style="flippingId === 8 ? 'transform: rotateY(180deg); transition: transform 0.3s ease;' : 'transition: transform 0.3s ease;'" class="template-card flex items-center justify-between p-4 sm:p-5 reveal group cursor-pointer">
           <h4 class="font-sans text-lg sm:text-xl font-bold text-slate-900 leading-none">Arabic</h4>
           <span class="font-display text-2xl text-slate-400/40 select-none group-hover:text-slate-600 transition-colors">08</span>
         </div>
 
         <!-- 9. Korean -->
-        <div x-show="activeFilter === 'all' || activeFilter === 'global'" x-transition class="template-card flex items-center justify-between p-4 sm:p-5 reveal group">
+        <div x-show="activeFilter === 'all' || activeFilter === 'foreign'" x-transition @click="openSegment(9)" :style="flippingId === 9 ? 'transform: rotateY(180deg); transition: transform 0.3s ease;' : 'transition: transform 0.3s ease;'" class="template-card flex items-center justify-between p-4 sm:p-5 reveal group cursor-pointer">
           <h4 class="font-sans text-lg sm:text-xl font-bold text-slate-900 leading-none">Korean</h4>
           <span class="font-display text-2xl text-slate-400/40 select-none group-hover:text-slate-600 transition-colors">09</span>
         </div>
 
         <!-- 10. Anime Tales -->
-        <div x-show="activeFilter === 'all' || activeFilter === 'creative'" x-transition class="template-card flex items-center justify-between p-4 sm:p-5 reveal group">
+        <div x-show="activeFilter === 'all' || activeFilter === 'other'" x-transition @click="openSegment(10)" :style="flippingId === 10 ? 'transform: rotateY(180deg); transition: transform 0.3s ease;' : 'transition: transform 0.3s ease;'" class="template-card flex items-center justify-between p-4 sm:p-5 reveal group cursor-pointer">
           <h4 class="font-sans text-lg sm:text-xl font-bold text-slate-900 leading-none">Anime Tales</h4>
           <span class="font-display text-2xl text-slate-400/40 select-none group-hover:text-slate-600 transition-colors">10</span>
         </div>
 
         <!-- 11. শব্দ, গল্প, কৃত্য -->
-        <div x-show="activeFilter === 'all' || activeFilter === 'bangla'" x-transition class="template-card flex items-center justify-between p-4 sm:p-5 reveal group">
+        <div x-show="activeFilter === 'all' || activeFilter === 'other'" x-transition @click="openSegment(11)" :style="flippingId === 11 ? 'transform: rotateY(180deg); transition: transform 0.3s ease;' : 'transition: transform 0.3s ease;'" class="template-card flex items-center justify-between p-4 sm:p-5 reveal group cursor-pointer">
           <h4 class="font-bengali text-xl sm:text-2xl font-bold text-slate-900 leading-none">শব্দ, গল্প, কৃত্য</h4>
           <span class="font-display text-2xl text-slate-400/40 select-none group-hover:text-slate-600 transition-colors">11</span>
         </div>
 
         <!-- 12. Wall Magazine -->
-        <div x-show="activeFilter === 'all' || activeFilter === 'creative'" x-transition class="template-card flex items-center justify-between p-4 sm:p-5 reveal group">
+        <div x-show="activeFilter === 'all' || activeFilter === 'other'" x-transition @click="openSegment(12)" :style="flippingId === 12 ? 'transform: rotateY(180deg); transition: transform 0.3s ease;' : 'transition: transform 0.3s ease;'" class="template-card flex items-center justify-between p-4 sm:p-5 reveal group cursor-pointer">
           <h4 class="font-sans text-lg sm:text-xl font-bold text-slate-900 leading-none">Wall Magazine</h4>
           <span class="font-display text-2xl text-slate-400/40 select-none group-hover:text-slate-600 transition-colors">12</span>
         </div>
 
+      </div>
+
+      <!-- SEGMENT DETAILS MODAL -->
+      <div x-show="selectedSegment !== null" x-transition.opacity class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm" style="display: none;" @click.self="selectedSegment = null">
+        <div x-show="selectedSegment !== null" x-transition.scale.95 class="bg-white border border-slate-200 shadow-2xl max-w-md w-full overflow-hidden rounded-none">
+          <div class="bg-[#032119] text-white px-6 py-4 flex items-center justify-between border-b-2 border-[#fdba12]">
+            <div>
+              <span class="text-[11px] font-sans font-bold uppercase tracking-wider text-[#fdba12]" x-text="selectedSegment?.category"></span>
+              <h3 class="font-sans text-xl font-bold text-white mt-0.5" x-text="selectedSegment?.title"></h3>
+            </div>
+            <button type="button" @click="selectedSegment = null" class="w-8 h-8 flex items-center justify-center bg-white/10 hover:bg-[#fdba12] hover:text-slate-950 text-white transition-colors cursor-pointer" aria-label="Close">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+          <div class="p-6 space-y-4 font-sans">
+            <div class="flex items-center justify-between text-xs text-slate-500 border-b border-slate-100 pb-3">
+              <span>Segment <strong class="text-slate-800" x-text="'#' + selectedSegment?.num"></strong></span>
+              <span>Format: <strong class="text-slate-800" x-text="selectedSegment?.format"></strong></span>
+            </div>
+            <p class="text-slate-700 text-sm leading-relaxed" x-text="selectedSegment?.desc"></p>
+            <div class="pt-2 flex items-center justify-end gap-2">
+              <button type="button" @click="selectedSegment = null" class="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer">Close</button>
+              <a href="#process" @click="selectedSegment = null" class="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-[#032119] text-[#fdba12] hover:bg-slate-900 transition-colors">How to Register</a>
+            </div>
+          </div>
+        </div>
       </div>
 
     </div>
@@ -616,7 +659,7 @@
           <h3 class="font-display text-3xl text-slate-900 tracking-wide mb-3">ELIGIBILITY GUIDELINES</h3>
           <div class="flex items-start gap-3.5">
             <i class="fa-solid fa-circle-check text-emerald-600 text-base mt-0.5"></i>
-            <p class="text-slate-700 text-sm leading-relaxed font-sans">Students currently enrolled in any university or college can participate.</p>
+            <p class="text-slate-700 text-sm leading-relaxed font-sans">Students currently enrolled in any university can participate.</p>
           </div>
           <div class="flex items-start gap-3.5">
             <i class="fa-solid fa-circle-check text-emerald-600 text-base mt-0.5"></i>
@@ -659,7 +702,7 @@
               </span>
             </button>
             <div x-show="active === 1" x-collapse class="px-6 pb-5 pt-1 text-slate-600 text-sm leading-relaxed border-t border-slate-100">
-              The final date will be announced soon.
+              The event will take place on 8–9 January.
             </div>
           </div>
 
@@ -684,8 +727,13 @@
                 <span>How can I participate?</span>
               </span>
             </button>
-            <div x-show="active === 3" x-collapse class="px-6 pb-5 pt-1 text-slate-600 text-sm leading-relaxed border-t border-slate-100">
-              Participation details and instructions will be announced by the organizers.
+            <div x-show="active === 3" x-collapse class="px-6 pb-5 pt-2 text-slate-600 text-sm leading-relaxed border-t border-slate-100">
+              <ol class="list-decimal list-inside space-y-1.5">
+                <li><strong>Select Segments:</strong> Choose your preferred competition or exhibition categories.</li>
+                <li><strong>Fill Details:</strong> Complete the registration form with your university and participant information.</li>
+                <li><strong>Payment:</strong> Complete the registration fee payment via the provided method.</li>
+                <li><strong>Confirmation:</strong> Receive your official confirmation and participant pass.</li>
+              </ol>
             </div>
           </div>
 
@@ -762,28 +810,28 @@
             <button 
               type="button"
               @click="goTo(0)" 
-              :class="current === 0 ? 'bg-[#fdba12] text-slate-950 font-bold shadow-sm' : 'bg-white/10 text-slate-200 hover:bg-white/20'"
-              class="legacy-nav-btn px-3 sm:px-4 py-1.5 text-xs sm:text-sm font-sans uppercase tracking-wider rounded-none transition-all flex items-center gap-1.5 cursor-pointer">
-              <span>NLF23</span>
-              <span class="text-[10px] opacity-80 font-mono hidden sm:inline">(2023)</span>
+              :class="current === 0 ? 'bg-[#fdba12] text-slate-950 font-semibold shadow-sm' : 'bg-white/10 text-slate-200 hover:bg-white/20 font-medium'"
+              class="legacy-nav-btn px-3 sm:px-4 py-1.5 text-xs sm:text-sm font-sans tracking-normal rounded-none transition-all flex items-center gap-1.5 cursor-pointer">
+              <span>NLF Season I</span>
+              <span class="text-[11px] opacity-80 hidden sm:inline">(2023)</span>
             </button>
 
             <button 
               type="button"
               @click="goTo(1)" 
-              :class="current === 1 ? 'bg-[#fdba12] text-slate-950 font-bold shadow-sm' : 'bg-white/10 text-slate-200 hover:bg-white/20'"
-              class="legacy-nav-btn px-3 sm:px-4 py-1.5 text-xs sm:text-sm font-sans uppercase tracking-wider rounded-none transition-all flex items-center gap-1.5 cursor-pointer">
-              <span>NLF24</span>
-              <span class="text-[10px] opacity-80 font-mono hidden sm:inline">(2024)</span>
+              :class="current === 1 ? 'bg-[#fdba12] text-slate-950 font-semibold shadow-sm' : 'bg-white/10 text-slate-200 hover:bg-white/20 font-medium'"
+              class="legacy-nav-btn px-3 sm:px-4 py-1.5 text-xs sm:text-sm font-sans tracking-normal rounded-none transition-all flex items-center gap-1.5 cursor-pointer">
+              <span>NLF Season II</span>
+              <span class="text-[11px] opacity-80 hidden sm:inline">(2024)</span>
             </button>
 
             <button 
               type="button"
               @click="goTo(2)" 
-              :class="current === 2 ? 'bg-[#fdba12] text-slate-950 font-bold shadow-sm' : 'bg-white/10 text-slate-200 hover:bg-white/20'"
-              class="legacy-nav-btn px-3 sm:px-4 py-1.5 text-xs sm:text-sm font-sans uppercase tracking-wider rounded-none transition-all flex items-center gap-1.5 cursor-pointer">
-              <span>NLF25</span>
-              <span class="text-[10px] opacity-80 font-mono hidden sm:inline">(2025)</span>
+              :class="current === 2 ? 'bg-[#fdba12] text-slate-950 font-semibold shadow-sm' : 'bg-white/10 text-slate-200 hover:bg-white/20 font-medium'"
+              class="legacy-nav-btn px-3 sm:px-4 py-1.5 text-xs sm:text-sm font-sans tracking-normal rounded-none transition-all flex items-center gap-1.5 cursor-pointer">
+              <span>NLF Season III</span>
+              <span class="text-[11px] opacity-80 hidden sm:inline">(2025)</span>
             </button>
           </div>
 
@@ -827,7 +875,6 @@
                 <h3 class="font-display text-4xl sm:text-5xl text-slate-900 tracking-wide">
                   NLF SEASON I
                 </h3>
-                <span class="text-xs uppercase font-sans font-semibold tracking-wider text-emerald-700">Inaugural Edition &bull; 2023</span>
               </div>
 
               <!-- nlf23-image.jpg -->
@@ -913,7 +960,6 @@
                 <h3 class="font-display text-4xl sm:text-5xl text-slate-900 tracking-wide">
                   BRAC BANK PRESENTS NLF SEASON II
                 </h3>
-                <span class="text-xs uppercase font-sans font-semibold tracking-wider text-amber-700">BRAC Bank Presents &bull; 2024</span>
               </div>
 
               <!-- nlf24-image.jpg -->
@@ -1008,7 +1054,6 @@
                 <h3 class="font-display text-4xl sm:text-5xl text-slate-900 tracking-wide">
                   Bornokunjo Edition : NLF Season III
                 </h3>
-                <span class="text-xs uppercase font-sans font-semibold tracking-wider text-emerald-700">Bornokunjo Edition &bull; 2025</span>
               </div>
 
               <!-- nlf25-image.jpg -->
@@ -1353,11 +1398,14 @@
         </a>
       </div>
 
-      <!-- Copyright Line -->
-      <div class="pt-6 border-t border-slate-200 text-xs text-slate-500 font-sans">
-        <p>&copy; 2026 National Language Fest (NLF '26). Hosted by BAULC at BAU, Mymensingh.</p>
-      </div>
+    </div>
 
+    <!-- Dark Bottom Bar -->
+    <div class="mt-10 bg-[#032119] text-slate-300 border-t-2 border-[#fdba12] py-4 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-sans">
+        <p>&copy; 2026 National Language Fest (<span class="text-[#fdba12] font-semibold">NLF SEASON IV</span>). All rights reserved.</p>
+        <p class="text-slate-400">Hosted by BAULC at BAU, Mymensingh</p>
+      </div>
     </div>
   </footer>
 
