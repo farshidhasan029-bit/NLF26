@@ -405,6 +405,27 @@ body {
   border: 1px solid #032119;
 }
 
+/* ── TOP NAVBAR HOVER UNDERLINE ── */
+header nav a {
+  position: relative;
+  padding-bottom: 4px;
+}
+
+header nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background-color: #fdba12;
+  transition: width 0.25s ease;
+}
+
+header nav a:hover::after {
+  width: 100%;
+}
+
 
 
 

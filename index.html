@@ -1357,51 +1357,65 @@
   <!-- ======================================================== -->
   <!-- 9. FOOTER (PAGE 8 SPEC: MATCHED WITH HEADER LINKS)       -->
   <!-- ======================================================== -->
-  <footer class="bg-white text-slate-800 py-10 sm:py-12 border-t border-slate-200 relative z-10">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+  <footer class="bg-[#042a20] text-slate-200 pt-12 border-t-2 border-[#fdba12] relative z-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       
-      <!-- BAULC Emblem & Motto -->
-      <div class="flex flex-col items-center justify-center gap-2 mb-6">
-        <div class="flex items-center gap-2 text-emerald-700 font-sans text-xs uppercase tracking-widest font-semibold">
-          <i class="fa-solid fa-earth-americas text-base text-emerald-600"></i>
-          <span>EXPLORING THE WORLD OF LANGUAGE</span>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 text-center md:text-left items-start">
+        <!-- Brand & Motto -->
+        <div class="flex flex-col items-center md:items-start">
+          <div class="flex items-center gap-2 text-[#fdba12] font-sans text-xs uppercase tracking-widest font-semibold">
+            <i class="fa-solid fa-earth-americas text-base text-[#fdba12]"></i>
+            <span>Exploring the World of Language</span>
+          </div>
+          <h4 class="font-display text-2xl sm:text-3xl text-white tracking-wide mt-1.5">
+            BANGLADESH AGRICULTURAL UNIVERSITY LANGUAGE CLUB
+          </h4>
+          <p class="text-xs text-slate-300 font-sans mt-2 leading-relaxed max-w-xs">
+            Organizer of National Language Fest (NLF SEASON IV) at BAU Campus, Mymensingh.
+          </p>
         </div>
-        <h4 class="font-display text-2xl sm:text-3xl text-slate-900 tracking-widest mt-1">
-          BANGLADESH AGRICULTURAL UNIVERSITY LANGUAGE CLUB
-        </h4>
-      </div>
 
-      <!-- Single Consolidated Link Row (Matched to Header per Page 8 note) -->
-      <div class="flex items-center gap-4 sm:gap-6 text-slate-600 flex-wrap justify-center font-sans text-xs uppercase font-semibold tracking-wider mb-6">
-        <a href="#about" class="hover:text-slate-900 transition-colors">About</a>
-        <a href="#timeline" class="hover:text-slate-900 transition-colors">Timeline</a>
-        <a href="#segments" class="hover:text-slate-900 transition-colors">Segments</a>
-        <a href="#process" class="hover:text-slate-900 transition-colors">Process</a>
-        <a href="#legacy" class="hover:text-slate-900 transition-colors">Legacy</a>
-        <a href="#gallery" class="hover:text-slate-900 transition-colors">Gallery</a>
-        <a href="#contact" class="hover:text-slate-900 transition-colors">Contact</a>
-      </div>
+        <!-- Quick Links -->
+        <div class="flex flex-col items-center md:items-start">
+          <h5 class="font-sans text-xs font-bold uppercase tracking-wider text-[#fdba12] mb-3">Quick Links</h5>
+          <div class="grid grid-cols-2 gap-x-8 gap-y-2 text-slate-300 font-sans text-xs font-medium">
+            <a href="#about" class="hover:text-[#fdba12] hover:underline transition-colors">About</a>
+            <a href="#timeline" class="hover:text-[#fdba12] hover:underline transition-colors">Timeline</a>
+            <a href="#segments" class="hover:text-[#fdba12] hover:underline transition-colors">Segments</a>
+            <a href="#process" class="hover:text-[#fdba12] hover:underline transition-colors">Process</a>
+            <a href="#legacy" class="hover:text-[#fdba12] hover:underline transition-colors">Legacy</a>
+            <a href="#gallery" class="hover:text-[#fdba12] hover:underline transition-colors">Gallery</a>
+            <a href="#contact" class="hover:text-[#fdba12] hover:underline transition-colors">Contact</a>
+          </div>
+        </div>
 
-      <!-- Social Media Icons Group -->
-      <div class="flex items-center justify-center gap-4 mb-6">
-        <a href="https://www.facebook.com/share/1FM6idkjqt/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full border border-slate-300 flex items-center justify-center text-slate-600 hover:text-white hover:bg-[#1877F2] hover:border-[#1877F2] transition-colors shadow-sm" aria-label="Facebook">
-          <i class="fa-brands fa-facebook-f text-sm"></i>
-        </a>
-        <a href="https://www.instagram.com/baulc.2018?xtok=MXQ2ODk0d3JtNmU2Zw==" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full border border-slate-300 flex items-center justify-center text-slate-600 hover:text-white hover:bg-gradient-to-tr hover:from-[#f09433] hover:via-[#dc2743] hover:to-[#bc1888] hover:border-transparent transition-colors shadow-sm" aria-label="Instagram">
-          <i class="fa-brands fa-instagram text-sm"></i>
-        </a>
-        <a href="https://youtube.com/@baulc?si=xJ2ANr7xvAqVYvzR" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full border border-slate-300 flex items-center justify-center text-slate-600 hover:text-white hover:bg-[#FF0000] hover:border-[#FF0000] transition-colors shadow-sm" aria-label="YouTube">
-          <i class="fa-brands fa-youtube text-sm"></i>
-        </a>
-        <a href="https://www.linkedin.com/company/baulc2018/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full border border-slate-300 flex items-center justify-center text-slate-600 hover:text-white hover:bg-[#0A66C2] hover:border-[#0A66C2] transition-colors shadow-sm" aria-label="LinkedIn">
-          <i class="fa-brands fa-linkedin-in text-sm"></i>
-        </a>
+        <!-- Connect & Action -->
+        <div class="flex flex-col items-center md:items-end">
+          <h5 class="font-sans text-xs font-bold uppercase tracking-wider text-[#fdba12] mb-3">Connect With Us</h5>
+          <div class="flex items-center gap-3 mb-4">
+            <a href="https://www.facebook.com/share/1FM6idkjqt/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full border border-white/25 bg-white/5 flex items-center justify-center text-slate-200 hover:text-white hover:bg-[#1877F2] hover:border-[#1877F2] transition-colors shadow-sm" aria-label="Facebook">
+              <i class="fa-brands fa-facebook-f text-sm"></i>
+            </a>
+            <a href="https://www.instagram.com/baulc.2018?xtok=MXQ2ODk0d3JtNmU2Zw==" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full border border-white/25 bg-white/5 flex items-center justify-center text-slate-200 hover:text-white hover:bg-gradient-to-tr hover:from-[#f09433] hover:via-[#dc2743] hover:to-[#bc1888] hover:border-transparent transition-colors shadow-sm" aria-label="Instagram">
+              <i class="fa-brands fa-instagram text-sm"></i>
+            </a>
+            <a href="https://youtube.com/@baulc?si=xJ2ANr7xvAqVYvzR" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full border border-white/25 bg-white/5 flex items-center justify-center text-slate-200 hover:text-white hover:bg-[#FF0000] hover:border-[#FF0000] transition-colors shadow-sm" aria-label="YouTube">
+              <i class="fa-brands fa-youtube text-sm"></i>
+            </a>
+            <a href="https://www.linkedin.com/company/baulc2018/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full border border-white/25 bg-white/5 flex items-center justify-center text-slate-200 hover:text-white hover:bg-[#0A66C2] hover:border-[#0A66C2] transition-colors shadow-sm" aria-label="LinkedIn">
+              <i class="fa-brands fa-linkedin-in text-sm"></i>
+            </a>
+          </div>
+          <a href="#process" class="px-4 py-2 text-xs font-sans font-bold uppercase tracking-wider bg-[#fdba12] text-slate-950 hover:bg-amber-300 transition-colors">
+            Register for NLF
+          </a>
+        </div>
       </div>
 
     </div>
 
     <!-- Dark Bottom Bar -->
-    <div class="mt-10 bg-[#032119] text-slate-300 border-t-2 border-[#fdba12] py-4 px-4 sm:px-6 lg:px-8">
+    <div class="bg-[#021611] text-slate-300 border-t border-white/10 py-4 px-4 sm:px-6 lg:px-8">
       <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-sans">
         <p>&copy; 2026 National Language Fest (<span class="text-[#fdba12] font-semibold">NLF SEASON IV</span>). All rights reserved.</p>
         <p class="text-slate-400">Hosted by BAULC at BAU, Mymensingh</p>
