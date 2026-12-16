@@ -282,6 +282,64 @@
     };
   }
 
+  // --- 7. ANIMATED HERO SECTION ---
+  (function initAnimatedHero() {
+    const hero = document.querySelector('#hero.hero-animated');
+    if (!hero) return;
+
+    const rows = hero.querySelector('.rows');
+    if (rows) {
+      [[70, 0, 0], [92, 1, -30], [80, 0, -12]].forEach(function (c, r) {
+        let h = '';
+        for (let k = 0; k < 2; k++) {
+          for (let i = 0; i < 10; i++) {
+            h += '<svg class="' + ((i + r) % 2 ? 's' : 'o') + '" viewBox="0 0 218 100"><use href="#nlf"/></svg>';
+          }
+        }
+        const d = document.createElement('div');
+        d.className = 'row' + (c[1] ? ' rev' : '');
+        d.style.setProperty('--t', c[0] + 's');
+        d.style.setProperty('--d', c[2] + 's');
+        d.innerHTML = h;
+        rows.appendChild(d);
+      });
+    }
+
+    const ch = 'ক人অAق夬あ';
+    const op = [0.4, 0.45, 0.4, 0.75, 0.4, 0.45, 0.95];
+    hero.querySelectorAll('.glyphs').forEach(function (g) {
+      g.innerHTML = ch.split('').map(function (c, i) {
+        return '<span style="--o:' + op[i] + ';--i:' + i + (i === 3 || i === 6 ? ';font-weight:700' : '') + '">' + c + '</span>';
+      }).join('');
+    });
+
+    const svg = hero.querySelector('.hex');
+    if (svg) {
+      const R = 72, W = Math.sqrt(3) * R;
+      let s = 11, d = '', dots = '';
+      const rnd = function () { s = (s * 16807) % 2147483647; return s / 2147483647; };
+      for (let row = 0; row < 7; row++) {
+        for (let c = -1; c < 18; c++) {
+          const cx = c * W + (row % 2 ? W / 2 : 0), cy = 620 + row * R * 1.5, pts = [];
+          for (let k = 0; k < 6; k++) {
+            const a = (Math.PI / 180) * (30 + 60 * k);
+            pts.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]);
+          }
+          if (rnd() < 0.5) d += 'M' + pts.map(function (p) { return p[0].toFixed(0) + ' ' + p[1].toFixed(0); }).join('L') + 'Z';
+          pts.forEach(function (p) {
+            if (rnd() < 0.18) dots += '<circle cx="' + p[0].toFixed(0) + '" cy="' + p[1].toFixed(0) + '" r="3.5" style="animation-delay:-' + (rnd() * 6).toFixed(1) + 's"/>';
+          });
+        }
+      }
+      svg.innerHTML = '<path d="' + d + '"/>' + dots;
+    }
+
+    window.addEventListener('pointermove', function (e) {
+      hero.style.setProperty('--mx', ((e.clientX / window.innerWidth - 0.5) * 2).toFixed(3));
+      hero.style.setProperty('--my', ((e.clientY / window.innerHeight - 0.5) * 2).toFixed(3));
+    }, { passive: true });
+  })();
+
   window.legacyCarousel = createLegacyCarouselData;
 
   document.addEventListener('alpine:init', () => {
@@ -291,7 +349,7 @@
         hours: '00',
         minutes: '00',
         seconds: '00',
-        target: new Date('2026-11-20T23:59:59'),
+        target: new Date('2027-01-03T23:59:00'),
         init() {
           this.update();
           setInterval(() => this.update(), 1000);
