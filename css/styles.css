@@ -514,10 +514,10 @@ header nav div.hidden a:not(.btn-gold):hover::after {
 @keyframes heroFloat { to { transform: translateY(1.2vh); } }
 
 @media (max-width: 767px) {
-  .hero-animated .hero-logo-float { left: 50%; top: 50%; width: 72%; transform: translate(-50%, -50%); }
+  .hero-animated .hero-logo-float { left: 60%; top: 52%; width: 36%; transform: translateY(-50%); }
   .hero-animated .row svg { height: 17vw; }
   .hero-animated .row { margin-bottom: 1vw; }
-  .hero-animated .tag { display: none; }
+  .hero-animated .tag { display: block; right: 4%; top: 82px; font-size: 9px; }
   .hero-animated .glyphs.tr { display: none; }
 }
 
