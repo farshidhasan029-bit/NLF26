@@ -518,7 +518,8 @@ header nav div.hidden a:not(.btn-gold):hover::after {
   .hero-animated .row svg { height: 17vw; }
   .hero-animated .row { margin-bottom: 1vw; }
   .hero-animated .tag { display: block; right: 4%; top: 82px; font-size: 9px; }
-  .hero-animated .glyphs.tr { display: none; }
+  .hero-animated .glyphs.tr,
+  .hero-animated .glyphs.bl { display: none; }
 }
 
 
