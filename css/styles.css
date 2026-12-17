@@ -517,7 +517,7 @@ header nav div.hidden a:not(.btn-gold):hover::after {
   .hero-animated .hero-logo-float { left: 50%; top: 50%; width: 72%; transform: translate(-50%, -50%); }
   .hero-animated .row svg { height: 17vw; }
   .hero-animated .row { margin-bottom: 1vw; }
-  .hero-animated .tag { right: 6%; top: 12%; font-size: 13px; }
+  .hero-animated .tag { display: none; }
   .hero-animated .glyphs.tr { display: none; }
 }
 
