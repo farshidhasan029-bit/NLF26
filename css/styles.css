@@ -514,6 +514,7 @@ header nav div.hidden a:not(.btn-gold):hover::after {
 @keyframes heroFloat { to { transform: translateY(1.2vh); } }
 
 @media (max-width: 767px) {
+  .hero-animated { min-height: auto; }
   .hero-animated .hero-logo-float { left: 60%; top: 52%; width: 36%; transform: translateY(-50%); }
   .hero-animated .row svg { height: 17vw; }
   .hero-animated .row { margin-bottom: 1vw; }
